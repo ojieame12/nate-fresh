@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   FONTS - OPTIMIZED
+   Only loading 2 weights to reduce bundle from 8MB to ~3.3MB
+   System font fallback handles other weights gracefully
+   ============================================ */
+
+/* Regular (400) - Primary body text */
+@font-face {
+  font-family: 'SF Compact Rounded';
+  src: url('./ui/Fonts/SF-Compact-Rounded-Regular.otf') format('opentype');
+  font-weight: 300 500; /* Map light-medium to regular */
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Semibold (600) - Headings and emphasis */
+@font-face {
+  font-family: 'SF Compact Rounded';
+  src: url('./ui/Fonts/SF-Compact-Rounded-Semibold.otf') format('opentype');
+  font-weight: 600 900; /* Map semibold-black to semibold */
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Legacy alias - use same optimized fonts */
+@font-face {
+  font-family: 'SF_Compact_Rounded';
+  src: url('./ui/Fonts/SF-Compact-Rounded-Regular.otf') format('opentype');
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SF_Compact_Rounded';
+  src: url('./ui/Fonts/SF-Compact-Rounded-Semibold.otf') format('opentype');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+html, body, #root {
+  /* Lock viewport - no overflow */
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  /* System fonts first for instant render, then custom fonts swap in */
+  font-family: "SF Compact Rounded", -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  /* Prevent iOS elastic bounce */
+  position: fixed;
+  overflow: hidden;
+}
+
+body {
+  /* Full viewport, no scroll */
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* iOS Keyboard-Aware Positioning */
+:root {
+  --keyboard-offset: 0px;
+}
+
+/* Button containers should respect keyboard */
+.keyboard-aware {
+  padding-bottom: calc(var(--keyboard-offset) + env(safe-area-inset-bottom, 0px));
+  transition: padding-bottom 0.25s ease-out;
+}
+
+/* iOS safe area handling */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* When keyboard is visible, scroll content into view */
+@media screen and (max-height: 500px) {
+  .onboarding-content {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ============================================
+   CAPACITOR-ONLY STYLES
+   These ONLY apply when running in iOS app
+   Desktop browser preview is NOT affected
+   ============================================ */
+
+body.capacitor-app {
+  margin: 0;
+  padding-top: 0;
+  /* Allow full screen edge-to-edge */
+  background: white;
+}
+
+/* Only change the gray background to white */
+body.capacitor-app .bg-neutral-100 {
+  background: white;
+}
+
+/* Minimal container adjustment */
+body.capacitor-app .container {
+  padding-top: 0;
+}
+
+/* GLOBAL SCROLL OPTIMIZATION */
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure any overflow containers have smooth scrolling */
+.overflow-y-auto,
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
