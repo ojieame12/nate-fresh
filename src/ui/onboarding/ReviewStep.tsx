@@ -160,9 +160,6 @@ function ReviewStep() {
 
             // Upload to API - use native HTTP in Capacitor to bypass WKWebView CORS
             const apiUrl = getApiUrl('/api/storage/upload');
-            console.log('Uploading avatar to:', apiUrl);
-            console.log('Base64 length:', image.base64String?.length);
-            console.log('Using native HTTP:', isCapacitor);
 
             const requestBody = {
                 fileBase64: image.base64String,
@@ -180,7 +177,6 @@ function ReviewStep() {
                         headers: { 'Content-Type': 'application/json' },
                         data: requestBody,
                     });
-                    console.log('Native HTTP response:', response.status);
                     if (response.status >= 400) {
                         throw new Error(`Upload failed (${response.status}): ${JSON.stringify(response.data)}`);
                     }
@@ -204,7 +200,6 @@ function ReviewStep() {
             }
 
             const publicUrl = result.publicUrl;
-            console.log('Avatar uploaded, publicUrl:', publicUrl);
 
             // Update to remote URL and store
             setAvatarUrl(publicUrl);

@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { BrowserRouter as Router, Routes, Route, Outlet } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Outlet, Navigate } from "react-router-dom";
 import { SpinnerGap } from "@phosphor-icons/react";
 import { BottomNav } from "./ui/components/BottomNav";
 
@@ -11,9 +11,7 @@ const Home = lazy(() => import("./ui/pages/Home"));
 const Dashboard = lazy(() => import("./ui/pages/Dashboard"));
 const Profile = lazy(() => import("./ui/pages/Profile"));
 const NewRequest = lazy(() => import("./ui/pages/NewRequest"));
-const RequestFlow = lazy(() => import("./ui/pages/RequestFlow"));
-const RequestFlowInformal = lazy(() => import("./ui/pages/RequestFlowInformal"));
-const RequestFlowCasual = lazy(() => import("./ui/pages/RequestFlowCasual"));
+// RequestFlow moved to _archive - /request now redirects to /request-view/freelancer
 const RequestFlowSubscription = lazy(() => import("./ui/pages/RequestFlowSubscription"));
 
 // Setup flows
@@ -21,18 +19,21 @@ const CasualSetup = lazy(() => import("./ui/pages/CasualSetup"));
 const FreelancerSetup = lazy(() => import("./ui/pages/FreelancerSetup"));
 const InformalSetup = lazy(() => import("./ui/pages/InformalSetup"));
 const SubscriptionSetup = lazy(() => import("./ui/pages/SubscriptionSetup"));
+const PhotographySetup = lazy(() => import("./ui/pages/PhotographySetup"));
 
 // Preview & Edit flows
 const FreelancerPreview = lazy(() => import("./ui/pages/FreelancerPreview"));
 const FreelancerEdit = lazy(() => import("./ui/pages/FreelancerEdit"));
+const SendSuccess = lazy(() => import("./ui/pages/SendSuccess"));
 const InformalPreview = lazy(() => import("./ui/pages/InformalPreview"));
 const InformalEdit = lazy(() => import("./ui/pages/InformalEdit"));
 const CasualPreview = lazy(() => import("./ui/pages/CasualPreview"));
 const CasualEdit = lazy(() => import("./ui/pages/CasualEdit"));
+const PhotographyPreview = lazy(() => import("./ui/pages/PhotographyPreview"));
+const PhotographyEdit = lazy(() => import("./ui/pages/PhotographyEdit"));
 
-// Client-facing request views
-const CasualRequestView = lazy(() => import("./ui/pages/CasualRequestView"));
-const InformalRequestView = lazy(() => import("./ui/pages/InformalRequestView"));
+// Unified client-facing request view
+const ClientRequestView = lazy(() => import("./ui/pages/ClientRequestView"));
 
 // View Requests
 const ViewRequests = lazy(() => import("./ui/pages/ViewRequests"));
@@ -82,11 +83,12 @@ function App() {
     <Router>
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          {/* Routes WITHOUT nav (external/onboarding) */}
+          {/* Routes WITHOUT nav (external/onboarding/full-screen experiences) */}
           <Route path="/" element={<OnboardingFlow />} />
           <Route path="/onboarding" element={<OnboardingFlow />} />
-          <Route path="/request-view/casual" element={<CasualRequestView />} />
-          <Route path="/request-view/informal" element={<InformalRequestView />} />
+          <Route path="/request-view/:type" element={<ClientRequestView />} />
+          <Route path="/request" element={<Navigate to="/request-view/freelancer" replace />} />
+          <Route path="/request-subscription" element={<RequestFlowSubscription />} />
 
           {/* All routes WITH persistent nav */}
           <Route element={<MainLayout />}>
@@ -94,22 +96,22 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/new-request" element={<NewRequest />} />
-            <Route path="/request" element={<RequestFlow />} />
-            <Route path="/request-informal" element={<RequestFlowInformal />} />
-            <Route path="/request-casual" element={<RequestFlowCasual />} />
-            <Route path="/request-subscription" element={<RequestFlowSubscription />} />
             {/* Setup flows */}
             <Route path="/setup-casual" element={<CasualSetup />} />
             <Route path="/setup-freelancer" element={<FreelancerSetup />} />
             <Route path="/setup-informal" element={<InformalSetup />} />
             <Route path="/setup-subscription" element={<SubscriptionSetup />} />
+            <Route path="/setup-photography" element={<PhotographySetup />} />
             {/* Preview & Edit flows */}
             <Route path="/freelancer-preview" element={<FreelancerPreview />} />
             <Route path="/freelancer-edit" element={<FreelancerEdit />} />
+            <Route path="/send-success" element={<SendSuccess />} />
             <Route path="/informal-preview" element={<InformalPreview />} />
             <Route path="/informal-edit" element={<InformalEdit />} />
             <Route path="/casual-preview" element={<CasualPreview />} />
             <Route path="/casual-edit" element={<CasualEdit />} />
+            <Route path="/photography-preview" element={<PhotographyPreview />} />
+            <Route path="/photography-edit" element={<PhotographyEdit />} />
             {/* View Requests */}
             <Route path="/view-requests" element={<ViewRequests />} />
             {/* Clients */}

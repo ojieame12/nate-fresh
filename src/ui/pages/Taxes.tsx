@@ -81,7 +81,7 @@ function Taxes() {
             </div>
 
             {/* Content */}
-            <div className="flex-1 overflow-y-auto px-5 py-5" style={{ paddingBottom: 'env(safe-area-inset-bottom, 20px)' }}>
+            <div className="flex-1 overflow-y-auto px-5 py-5 pb-24">
                 {/* Tax Summary Card */}
                 <div className="bg-white rounded-2xl shadow-sm p-5 mb-6">
                     <div className="flex items-center justify-between mb-4">

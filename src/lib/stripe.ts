@@ -65,8 +65,6 @@ export const getStripeConnectUrl = async (
     // return url;
 
     // For now, simulate the flow - replace with real backend call
-    console.log('🔄 Stripe Connect: Creating account for', userEmail);
-
     // This URL format is for demonstration
     // Real implementation needs server-side account creation
     throw new Error('Backend API required for Stripe Connect. See /api/stripe/create-account');

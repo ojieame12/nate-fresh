@@ -12,8 +12,6 @@ import ReviewStep from "./ReviewStep";
 export default function OnboardingFlow() {
     const { currentStep } = useOnboardingStore();
 
-    console.log('OnboardingFlow currentStep:', currentStep);
-
     let stepComponent;
 
     if (currentStep === 0) {

@@ -218,7 +218,7 @@ function AllActivity() {
                         <span className="text-[16px]">No activity found</span>
                     </div>
                 ) : (
-                    <div className="px-5 py-4">
+                    <div className="px-5 py-4 pb-24">
                         {Object.entries(groupedActivities).map(([date, activities]) => (
                             <div key={date} className="mb-6">
                                 <h3 className="text-[13px] font-medium text-neutral-500 uppercase tracking-wider mb-2">
@@ -301,7 +301,7 @@ function ActivityListItem({
                     </span>
                 </div>
                 <div className="flex flex-col items-end gap-0.5">
-                    <span className="text-[17px] font-normal text-neutral-900">
+                    <span className="text-[17px] font-semibold text-neutral-900">
                         {activity.amount}
                     </span>
                     <span className="text-[14px] font-light text-neutral-500">

@@ -8,21 +8,20 @@ import {
     CreditCard,
     ClockCounterClockwise,
     Question,
-    UserPlus,
     SignOut,
     Bell,
     Check,
     CurrencyDollar,
-    ArrowRight,
     X,
-    PlusCircle,
     ListChecks,
     FileText,
     UsersThree,
     Briefcase,
-    Broom,
-    Gift,
-    Repeat
+    Repeat,
+    Camera,
+    Code,
+    CookingPot,
+    CaretRight
 } from "@phosphor-icons/react";
 
 function Dashboard() {
@@ -31,6 +30,7 @@ function Dashboard() {
     const [notificationsOpen, setNotificationsOpen] = useState(false);
 
     const menuItems = [
+        { id: 'preview', title: 'Client Quote Preview', subtitle: 'The polished client view', icon: Briefcase, path: '/request' },
         { id: 'clients', title: 'Clients', subtitle: 'Manage your clients', icon: UsersThree, path: '/clients' },
         { id: 'contracts', title: 'Contracts & Documents', subtitle: 'View all contracts', icon: FileText, path: '/contracts' },
         { id: 'payment', title: 'Payment Methods', subtitle: 'Cards & bank accounts', icon: CreditCard, path: '/settings/payments' },
@@ -98,16 +98,18 @@ function Dashboard() {
                             animate={{ x: 0 }}
                             exit={{ x: '-100%' }}
                             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                            className="fixed left-0 top-0 bottom-0 w-[280px] bg-white shadow-2xl rounded-r-3xl"
+                            className="fixed left-0 top-0 bottom-0 w-[280px] bg-white shadow-2xl rounded-r-3xl flex flex-col"
                             style={{ paddingTop: 'env(safe-area-inset-top)', zIndex: 10001 }}
                         >
-                            <div className="p-4">
-                                <div className="flex items-center justify-between mb-4">
-                                    <span className="text-[20px] font-medium text-neutral-900">Menu</span>
-                                    <button onClick={() => setMenuOpen(false)} className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center">
-                                        <X size={16} weight="bold" className="text-neutral-500" />
-                                    </button>
-                                </div>
+                            {/* Fixed Header */}
+                            <div className="flex items-center justify-between p-4 pb-2 flex-shrink-0">
+                                <span className="text-[20px] font-medium text-neutral-900">Menu</span>
+                                <button onClick={() => setMenuOpen(false)} className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center">
+                                    <X size={16} weight="bold" className="text-neutral-500" />
+                                </button>
+                            </div>
+                            {/* Scrollable Content */}
+                            <div className="flex-1 overflow-y-auto px-4 pb-4" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 16px)' }}>
                                 <div className="flex flex-col">
                                     {menuItems.map((item) => (
                                         <button
@@ -122,6 +124,37 @@ function Dashboard() {
                                             </div>
                                         </button>
                                     ))}
+                                </div>
+                                <div className="h-px bg-neutral-200 my-3" />
+                                {/* Demo Showcase Section */}
+                                <div className="mb-3">
+                                    <span className="text-[11px] font-medium text-neutral-400 uppercase tracking-wide">
+                                        Demo Showcase
+                                    </span>
+                                    <div className="flex flex-col gap-1 mt-2">
+                                        {[
+                                            { id: 'freelancer', label: 'Freelancer', Icon: Briefcase, desc: 'Project quotes' },
+                                            { id: 'photography', label: 'Photographer', Icon: Camera, desc: 'Photo packages' },
+                                            { id: 'developer', label: 'Developer', Icon: Code, desc: 'Software projects' },
+                                            { id: 'chef', label: 'Personal Chef', Icon: CookingPot, desc: 'Meal services' },
+                                        ].map((demo) => (
+                                            <button
+                                                key={demo.id}
+                                                onClick={() => {
+                                                    setMenuOpen(false);
+                                                    navigate(`/request-view/${demo.id}`);
+                                                }}
+                                                className="flex items-center gap-3 py-2 text-left active:bg-neutral-50 w-full"
+                                            >
+                                                <demo.Icon size={20} weight="regular" className="text-neutral-600" />
+                                                <div className="flex flex-col">
+                                                    <span className="text-[14px] font-medium text-neutral-800">{demo.label}</span>
+                                                    <span className="text-[11px] text-neutral-400">{demo.desc}</span>
+                                                </div>
+                                                <CaretRight size={16} weight="regular" className="ml-auto text-neutral-300" />
+                                            </button>
+                                        ))}
+                                    </div>
                                 </div>
                                 <div className="h-px bg-neutral-200 my-3" />
                                 <button onClick={() => { setMenuOpen(false); }} className="flex items-center gap-3 py-3 text-left w-full active:bg-red-50">
@@ -200,7 +233,7 @@ function Dashboard() {
             {/* Main Content */}
             <div className="flex-1">
                 {/* Content */}
-                <div className="flex flex-col gap-4 px-4 pb-4">
+                <div className="flex flex-col gap-4 px-4 pb-24">
                     {/* Stats Card */}
                     <div className="flex h-52 w-full flex-col items-start justify-between rounded-3xl bg-brand-primary px-6 py-5 shadow-lg bg-[url('https://res.cloudinary.com/subframe/image/upload/v1764752654/uploads/13740/v9f2hoymuwi5cbdl0pd0.png')] bg-cover bg-center">
                         <div className="flex flex-col items-start gap-1">
@@ -308,24 +341,6 @@ function Dashboard() {
                             onClick={() => navigate('/activity/subscription/act-2')}
                         />
                         <ActivityItem
-                            type="informal"
-                            title="Cleaning Service"
-                            time="Yesterday"
-                            name="Mrs. Johnson"
-                            amount="+$140"
-                            action="Remind"
-                            onClick={() => navigate('/activity/informal/act-3')}
-                        />
-                        <ActivityItem
-                            type="casual"
-                            title="Gift Request"
-                            time="Yesterday"
-                            name="John"
-                            amount="$250"
-                            action="Message"
-                            onClick={() => navigate('/activity/casual/act-4')}
-                        />
-                        <ActivityItem
                             type="freelancer"
                             title="Invoice Sent"
                             time="9/11"
@@ -350,7 +365,7 @@ function Dashboard() {
     );
 }
 
-type ActivityType = 'freelancer' | 'informal' | 'casual' | 'subscription';
+type ActivityType = 'freelancer' | 'subscription';
 
 function ActivityItem({
     type,
@@ -373,10 +388,6 @@ function ActivityItem({
         switch (type) {
             case 'freelancer':
                 return <Briefcase size={20} weight="regular" className="text-neutral-700" />;
-            case 'informal':
-                return <Broom size={20} weight="regular" className="text-neutral-700" />;
-            case 'casual':
-                return <Gift size={20} weight="regular" className="text-neutral-700" />;
             case 'subscription':
                 return <Repeat size={20} weight="regular" className="text-neutral-700" />;
         }
@@ -403,7 +414,7 @@ function ActivityItem({
                     </span>
                 </div>
                 <div className="flex flex-col items-end gap-0.5">
-                    <span className="text-[17px] font-normal text-neutral-900">
+                    <span className="text-[17px] font-semibold text-neutral-900">
                         {amount}
                     </span>
                     <span className="text-[14px] font-light text-neutral-500">

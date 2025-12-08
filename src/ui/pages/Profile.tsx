@@ -16,7 +16,7 @@ function Profile() {
                 <div className="h-20 w-full bg-brand-primary bg-[url('https://res.cloudinary.com/subframe/image/upload/v1764710322/uploads/13740/rtppfbaly8dd6taxl7tu.png')] bg-cover bg-center" />
 
                 {/* Content */}
-                <div className="flex flex-col gap-6 px-5 py-6 -mt-4">
+                <div className="flex flex-col gap-6 px-5 py-6 pb-24 -mt-4">
                     {/* Title */}
                     <h1 className="text-[28px] font-medium tracking-tight text-neutral-900">
                         Profile

@@ -13,7 +13,6 @@ import {
     CaretRight
 } from "@phosphor-icons/react";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
-import { BottomNav } from "../components/BottomNav";
 import { AddClientSheet } from "../components/AddClientSheet";
 
 const haptic = {
@@ -231,7 +230,6 @@ function ClientList() {
 
     const handleClientAdded = (newClient: { name: string; email: string; phone: string; tags: ClientTag[]; notes: string }) => {
         // In a real app, this would save to database
-        console.log('New client added:', newClient);
         // For now, just close the sheet - data would be saved to backend
     };
 
@@ -346,9 +344,6 @@ function ClientList() {
                     </div>
                 )}
             </div>
-
-            {/* Bottom Nav */}
-            <BottomNav />
 
             {/* Add Client Sheet */}
             <AddClientSheet

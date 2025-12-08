@@ -3,6 +3,10 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+    Briefcase, ClipboardText, UsersThree, FileText,
+    Camera, Code, CookingPot, CaretRight
+} from "@phosphor-icons/react";
 
 function Home() {
     const navigate = useNavigate();
@@ -10,36 +14,36 @@ function Home() {
 
     const explorations = [
         {
-            id: 'freelancer',
-            title: 'Freelancer Quote',
-            subtitle: 'For designers, developers & creators',
-            icon: '💼',
-            path: '/request',
+            id: 'new-quote',
+            title: 'New Quote',
+            subtitle: 'One-time projects & retainers',
+            Icon: Briefcase,
+            path: '/setup-freelancer',
             active: true,
         },
         {
-            id: 'informal',
-            title: 'Informal Worker',
-            subtitle: 'For cleaners, plumbers & tradespeople',
-            icon: '🔧',
-            path: '/request-informal',
+            id: 'view-requests',
+            title: 'View Requests',
+            subtitle: 'Track sent quotes & payments',
+            Icon: ClipboardText,
+            path: '/view-requests',
             active: true,
         },
         {
-            id: 'casual',
-            title: 'Casual Request',
-            subtitle: 'For friends, family & loved ones',
-            icon: '💜',
-            path: '/request-casual',
-            active: false,
+            id: 'clients',
+            title: 'Clients',
+            subtitle: 'Manage your client list',
+            Icon: UsersThree,
+            path: '/clients',
+            active: true,
         },
         {
-            id: 'subscription',
-            title: 'Subscription',
-            subtitle: 'Recurring payments & retainers',
-            icon: '🔄',
-            path: '/request-subscription',
-            active: false,
+            id: 'contracts',
+            title: 'Contracts',
+            subtitle: 'Templates & agreements',
+            Icon: FileText,
+            path: '/contracts',
+            active: true,
         },
     ];
 
@@ -99,7 +103,7 @@ function Home() {
                             <div className="p-5">
                                 {/* Menu Header */}
                                 <div className="flex items-center justify-between mb-6">
-                                    <span className="text-[20px] font-medium text-neutral-900">Explorations</span>
+                                    <span className="text-[20px] font-medium text-neutral-900">Menu</span>
                                     <button
                                         onClick={() => setMenuOpen(false)}
                                         className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center"
@@ -127,7 +131,7 @@ function Home() {
                                                     : 'bg-neutral-50 opacity-60'
                                             }`}
                                         >
-                                            <span className="text-2xl">{item.icon}</span>
+                                            <item.Icon size={24} weight="regular" className="text-brand-primary" />
                                             <div className="flex flex-col">
                                                 <span className="text-[15px] font-medium text-neutral-900">
                                                     {item.title}
@@ -137,6 +141,40 @@ function Home() {
                                             </div>
                                         </button>
                                     ))}
+                                </div>
+
+                                {/* Divider */}
+                                <div className="h-px bg-neutral-200 my-4" />
+
+                                {/* Demo Showcase Section */}
+                                <div className="mb-4">
+                                    <span className="text-[12px] font-medium text-neutral-400 uppercase tracking-wide px-1">
+                                        Demo Showcase
+                                    </span>
+                                    <div className="flex flex-col gap-1.5 mt-2">
+                                        {[
+                                            { id: 'freelancer', label: 'Freelancer', Icon: Briefcase, desc: 'Project quotes' },
+                                            { id: 'photography', label: 'Photographer', Icon: Camera, desc: 'Photo packages' },
+                                            { id: 'developer', label: 'Developer', Icon: Code, desc: 'Software projects' },
+                                            { id: 'chef', label: 'Personal Chef', Icon: CookingPot, desc: 'Meal services' },
+                                        ].map((demo) => (
+                                            <button
+                                                key={demo.id}
+                                                onClick={() => {
+                                                    setMenuOpen(false);
+                                                    navigate(`/request-view/${demo.id}`);
+                                                }}
+                                                className="flex items-center gap-3 p-2.5 rounded-xl text-left hover:bg-neutral-50 active:bg-neutral-100 transition-colors"
+                                            >
+                                                <demo.Icon size={20} weight="regular" className="text-neutral-600 w-8" />
+                                                <div className="flex flex-col">
+                                                    <span className="text-[14px] font-medium text-neutral-800">{demo.label}</span>
+                                                    <span className="text-[11px] text-neutral-400">{demo.desc}</span>
+                                                </div>
+                                                <CaretRight size={16} weight="regular" className="ml-auto text-neutral-300" />
+                                            </button>
+                                        ))}
+                                    </div>
                                 </div>
 
                                 {/* Divider */}
@@ -177,7 +215,7 @@ function Home() {
             <div className="flex-1">
 
                 {/* Content */}
-                <div className="flex flex-col gap-4 px-4 pb-4 pt-2">
+                <div className="flex flex-col gap-4 px-4 pb-24 pt-2">
                     {/* Stats Card */}
                     <div className="flex h-72 w-full flex-col items-start justify-between rounded-3xl bg-brand-primary px-6 py-6 shadow-lg bg-[url('https://res.cloudinary.com/subframe/image/upload/v1764752654/uploads/13740/v9f2hoymuwi5cbdl0pd0.png')] bg-cover bg-center">
                         <div className="flex flex-col items-start gap-2">

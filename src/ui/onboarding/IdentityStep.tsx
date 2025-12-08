@@ -75,12 +75,10 @@ function IdentityStep() {
                             },
                         },
                     });
-                    console.log('Logo generated:', data.logoUrl);
                 }
             }
         } catch (err) {
             // Silent fail - logo generation is optional
-            console.log('Logo generation skipped:', err);
         }
     };
 

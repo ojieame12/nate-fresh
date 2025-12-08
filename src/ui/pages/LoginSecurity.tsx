@@ -86,7 +86,7 @@ function LoginSecurity() {
             </div>
 
             {/* Content */}
-            <div className="flex-1 overflow-y-auto px-5 py-5" style={{ paddingBottom: 'env(safe-area-inset-bottom, 20px)' }}>
+            <div className="flex-1 overflow-y-auto px-5 py-5 pb-24">
                 {/* Account Security */}
                 <div className="mb-6">
                     <span className="text-[14px] font-medium text-neutral-500 block mb-3">Account Security</span>

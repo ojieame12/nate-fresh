@@ -25,13 +25,208 @@ import {
     DotsThree,
     ChatCircle,
     Sparkle,
-    Eye
+    Eye,
+    Waveform
 } from "@phosphor-icons/react";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
+
+// === PRESSABLE BUTTON - Apple-like spring press ===
+function Pressable({
+    children,
+    onClick,
+    className = "",
+    hapticStyle = "light",
+    disabled = false
+}: {
+    children: React.ReactNode;
+    onClick?: () => void;
+    className?: string;
+    hapticStyle?: "light" | "medium" | "heavy" | "none";
+    disabled?: boolean;
+}) {
+    const handleClick = () => {
+        if (disabled) return;
+        if (hapticStyle !== "none") haptic[hapticStyle]();
+        onClick?.();
+    };
+
+    return (
+        <motion.button
+            onClick={handleClick}
+            disabled={disabled}
+            className={className}
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 400, damping: 17 }}
+        >
+            {children}
+        </motion.button>
+    );
+}
+
+// === AUDIO PLAYER WITH WAVEFORM (Demo Mode) ===
+function AudioPlayer({
+    avatarUrl,
+    label,
+    sublabel,
+    demoDuration = 30
+}: {
+    avatarUrl?: string;
+    label: string;
+    sublabel: string;
+    demoDuration?: number;
+}) {
+    const [isPlaying, setIsPlaying] = useState(false);
+    const [progress, setProgress] = useState(0);
+    const animationRef = useRef<number | null>(null);
+    const startTimeRef = useRef<number>(0);
+
+    const bars = useRef(Array.from({ length: 32 }, () => 0.25 + Math.random() * 0.75)).current;
+
+    useEffect(() => {
+        if (isPlaying) {
+            startTimeRef.current = Date.now() - (progress / 100) * demoDuration * 1000;
+
+            const animate = () => {
+                const elapsed = Date.now() - startTimeRef.current;
+                const newProgress = Math.min((elapsed / (demoDuration * 1000)) * 100, 100);
+                setProgress(newProgress);
+
+                if (newProgress >= 100) {
+                    setIsPlaying(false);
+                    setProgress(0);
+                } else {
+                    animationRef.current = requestAnimationFrame(animate);
+                }
+            };
+
+            animationRef.current = requestAnimationFrame(animate);
+        }
+
+        return () => {
+            if (animationRef.current) {
+                cancelAnimationFrame(animationRef.current);
+            }
+        };
+    }, [isPlaying, demoDuration]);
+
+    const togglePlay = () => {
+        haptic.light();
+        if (isPlaying) {
+            setIsPlaying(false);
+        } else {
+            if (progress >= 100) setProgress(0);
+            setIsPlaying(true);
+        }
+    };
+
+    const formatTime = (seconds: number) => {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+    };
+
+    const currentTime = (progress / 100) * demoDuration;
+
+    return (
+        <div className="rounded-2xl bg-pink-50 p-4">
+            <div className="flex items-center gap-3">
+                {/* Avatar or Icon */}
+                {avatarUrl ? (
+                    <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-pink-200 flex-shrink-0">
+                        <img src={avatarUrl} alt={label} className="w-full h-full object-cover" />
+                    </div>
+                ) : (
+                    <div className="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center flex-shrink-0">
+                        <Waveform size={20} className="text-pink-500" />
+                    </div>
+                )}
+
+                {/* Content */}
+                <div className="flex-1 min-w-0">
+                    <span className="text-[14px] font-medium text-neutral-900 block">{label}</span>
+                    <span className="text-[12px] text-neutral-500">{sublabel}</span>
+
+                    {/* Waveform visualization */}
+                    <div className="flex items-end gap-[2px] h-5 mt-2">
+                        {bars.map((height, i) => {
+                            const barProgress = (i / bars.length) * 100;
+                            const isPast = barProgress < progress;
+
+                            return (
+                                <motion.div
+                                    key={i}
+                                    className={`w-[3px] rounded-full ${
+                                        isPast ? 'bg-pink-500' : 'bg-pink-200'
+                                    }`}
+                                    style={{ height: `${height * 100}%` }}
+                                    animate={isPlaying ? {
+                                        scaleY: [1, 0.6 + Math.random() * 0.8, 1],
+                                    } : {}}
+                                    transition={{
+                                        duration: 0.15 + Math.random() * 0.1,
+                                        repeat: isPlaying ? Infinity : 0,
+                                        repeatType: "reverse",
+                                        delay: i * 0.02,
+                                    }}
+                                />
+                            );
+                        })}
+                    </div>
+
+                    {/* Time display */}
+                    <div className="flex justify-between mt-1">
+                        <span className="text-[10px] text-neutral-400">{formatTime(currentTime)}</span>
+                        <span className="text-[10px] text-neutral-400">{formatTime(demoDuration)}</span>
+                    </div>
+                </div>
+
+                {/* Play/Pause Button */}
+                <Pressable
+                    onClick={togglePlay}
+                    className="w-12 h-12 rounded-full bg-pink-500 flex items-center justify-center flex-shrink-0"
+                >
+                    <AnimatePresence mode="wait">
+                        {isPlaying ? (
+                            <motion.svg
+                                key="pause"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="white"
+                                initial={{ scale: 0, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                exit={{ scale: 0, opacity: 0 }}
+                                transition={{ duration: 0.15 }}
+                            >
+                                <rect x="6" y="4" width="4" height="16" rx="1" />
+                                <rect x="14" y="4" width="4" height="16" rx="1" />
+                            </motion.svg>
+                        ) : (
+                            <motion.svg
+                                key="play"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="white"
+                                initial={{ scale: 0, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                exit={{ scale: 0, opacity: 0 }}
+                                transition={{ duration: 0.15 }}
+                            >
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </motion.svg>
+                        )}
+                    </AnimatePresence>
+                </Pressable>
+            </div>
+        </div>
+    );
+}
 
 const haptic = {
     light: () => Haptics.impact({ style: ImpactStyle.Light }).catch(() => {}),
     medium: () => Haptics.impact({ style: ImpactStyle.Medium }).catch(() => {}),
+    heavy: () => Haptics.impact({ style: ImpactStyle.Heavy }).catch(() => {}),
 };
 
 // Mock request data
@@ -379,27 +574,11 @@ function CasualPreview() {
                                     Your Pitch
                                 </h3>
                                 {formData?.pitchVoice && (
-                                    <div className="flex items-center gap-4 p-4 rounded-2xl bg-pink-50">
-                                        <button
-                                            onClick={isPlayingVoice ? stopVoicePitch : playVoicePitch}
-                                            className="w-12 h-12 rounded-full bg-pink-500 flex items-center justify-center"
-                                        >
-                                            {isPlayingVoice ? (
-                                                <Pause size={24} weight="fill" className="text-white" />
-                                            ) : (
-                                                <Play size={24} weight="fill" className="text-white ml-0.5" />
-                                            )}
-                                        </button>
-                                        <div className="flex-1">
-                                            <div className="flex items-center gap-2">
-                                                <Microphone size={16} className="text-pink-500" />
-                                                <span className="text-[15px] font-medium text-neutral-900">Voice Message</span>
-                                            </div>
-                                            <span className="text-[13px] text-neutral-500">
-                                                {formatTime(formData.pitchVoiceDuration || 0)}
-                                            </span>
-                                        </div>
-                                    </div>
+                                    <AudioPlayer
+                                        label="Voice Message"
+                                        sublabel="Personal pitch to recipient"
+                                        demoDuration={formData.pitchVoiceDuration || 15}
+                                    />
                                 )}
                                 {formData?.pitchMediaUrl && (
                                     <div className="rounded-2xl overflow-hidden bg-neutral-100 mt-3">

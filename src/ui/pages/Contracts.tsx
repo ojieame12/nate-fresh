@@ -262,7 +262,7 @@ function Contracts() {
             </div>
 
             {/* Scrollable Content */}
-            <div className="flex-1 overflow-y-auto px-5 py-4" style={{ paddingBottom: 'env(safe-area-inset-bottom, 20px)' }}>
+            <div className="flex-1 overflow-y-auto px-5 py-4 pb-24">
                 {/* Stats Cards */}
                 <div className="flex gap-3 mb-6">
                     <div className="flex-1 bg-white rounded-2xl p-4 shadow-sm">

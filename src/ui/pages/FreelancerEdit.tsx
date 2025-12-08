@@ -16,7 +16,12 @@ import {
     Plus,
     Trash,
     Sparkle,
-    Check
+    Check,
+    ChartLineUp,
+    FileText,
+    Download,
+    ShareNetwork,
+    PencilSimple
 } from "@phosphor-icons/react";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
 
@@ -25,7 +30,7 @@ const haptic = {
     medium: () => Haptics.impact({ style: ImpactStyle.Medium }).catch(() => {}),
 };
 
-type AccordionSection = 'client' | 'project' | 'scope' | 'pricing' | 'timeline' | 'payment' | null;
+type AccordionSection = 'client' | 'project' | 'scope' | 'pricing' | 'timeline' | 'payment' | 'market' | 'agreement' | null;
 
 // Types for quote data
 type PricingItem = {
@@ -38,6 +43,31 @@ type PricingItem = {
 type Milestone = {
     name: string;
     days: number;
+};
+
+type MarketIntelligenceData = {
+    yourPrice: number;
+    marketAverage: number;
+    marketLow: number;
+    marketHigh: number;
+    savingsPercent: number;
+    priceTrends: { category: string; lowRange: number; highRange: number; }[];
+    specialtyPoints: string[];
+    clientContext: {
+        industry: string;
+        companyStage: string;
+        similarProjects: number;
+        contextNote: string;
+    };
+};
+
+type AgreementData = {
+    documentTitle: string;
+    keyTerms: string[];
+    paymentSchedule: { milestone: string; percentage: number; amount: number; dueCondition: string; }[];
+    revisionPolicy: string;
+    cancellationPolicy: string;
+    latePaymentPolicy: string;
 };
 
 type QuoteData = {
@@ -63,6 +93,9 @@ type QuoteData = {
         terms: string;
     };
     total: number;
+    // AI-generated sections
+    marketIntelligence: MarketIntelligenceData;
+    agreement: AgreementData;
 };
 
 // Initial mock data
@@ -103,7 +136,49 @@ const initialQuoteData: QuoteData = {
         dueOnCompletion: 50,
         terms: "Net 14 days after delivery"
     },
-    total: 3400
+    total: 3400,
+    // AI-generated Market Intelligence
+    marketIntelligence: {
+        yourPrice: 3400,
+        marketAverage: 5500,
+        marketLow: 2500,
+        marketHigh: 8500,
+        savingsPercent: 38,
+        priceTrends: [
+            { category: 'Landing Page', lowRange: 2800, highRange: 4500 },
+            { category: 'Brand Identity', lowRange: 3000, highRange: 6000 },
+            { category: 'Combined Bundle', lowRange: 5200, highRange: 9500 }
+        ],
+        specialtyPoints: [
+            '8+ years in fintech design',
+            '50+ landing pages delivered',
+            'Avg. 2.3x conversion lift',
+            'Featured in Awwwards'
+        ],
+        clientContext: {
+            industry: 'SaaS / Fintech',
+            companyStage: 'Series A',
+            similarProjects: 12,
+            contextNote: 'Price adjusted for startup-friendly terms'
+        }
+    },
+    // AI-generated Service Agreement
+    agreement: {
+        documentTitle: 'Freelance Service Agreement',
+        keyTerms: [
+            'Project scope as defined in deliverables section',
+            'Payment terms: 50% upfront, 50% on delivery',
+            '2 rounds of revisions included',
+            'Additional revisions billed at $75/hour'
+        ],
+        paymentSchedule: [
+            { milestone: 'Project Start', percentage: 50, amount: 1700, dueCondition: 'Upfront' },
+            { milestone: 'Final Delivery', percentage: 50, amount: 1700, dueCondition: 'On completion' }
+        ],
+        revisionPolicy: '2 rounds of revisions included. Additional revisions billed at $75/hour.',
+        cancellationPolicy: 'Client may cancel within 48 hours for full refund. After work begins, completed work is billable.',
+        latePaymentPolicy: '5% late fee applied weekly after due date.'
+    }
 };
 
 function FreelancerEdit() {
@@ -119,15 +194,15 @@ function FreelancerEdit() {
         setExpandedSection(expandedSection === section ? null : section);
     };
 
-    const handleBackToPreview = () => {
+    const handleBack = () => {
         haptic.light();
-        navigate('/freelancer-preview', { state: { quoteData } });
+        navigate(-1);
     };
 
-    const handleSaveChanges = () => {
+    const handleSaveRequest = () => {
         haptic.medium();
-        // Save the changes and go back to preview
-        navigate('/freelancer-preview', { state: { quoteData, saved: true } });
+        // Save and go to preview for final review before sending
+        navigate('/freelancer-preview', { state: { quoteData } });
     };
 
     const updateClient = (field: keyof QuoteData['client'], value: string) => {
@@ -223,7 +298,7 @@ function FreelancerEdit() {
             <div className="flex-none bg-white border-b border-neutral-100 px-5" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
                 <div className="flex items-center justify-between py-4">
                     <button
-                        onClick={handleBackToPreview}
+                        onClick={handleBack}
                         className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center"
                     >
                         <ArrowLeft size={20} className="text-neutral-700" />
@@ -577,30 +652,308 @@ function FreelancerEdit() {
                     </div>
                 </AccordionCard>
 
+                {/* Market Intelligence - AI Generated */}
+                <AccordionCard
+                    title="Market Intelligence"
+                    subtitle={`${quoteData.marketIntelligence.savingsPercent}% below market`}
+                    icon={<ChartLineUp size={20} weight="bold" />}
+                    isExpanded={expandedSection === 'market'}
+                    onToggle={() => toggleSection('market')}
+                >
+                    <div className="space-y-4">
+                        {/* AI Badge */}
+                        <div className="flex items-center gap-2 mb-2">
+                            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50">
+                                <Sparkle size={14} weight="fill" className="text-brand-primary" />
+                                <span className="text-[11px] font-medium text-brand-600">AI Generated via Perplexity</span>
+                            </div>
+                        </div>
+
+                        {/* Price Comparison */}
+                        <div className="bg-neutral-100 rounded-xl p-4">
+                            <div className="flex items-center justify-between mb-3">
+                                <div className="flex flex-col">
+                                    <span className="text-[12px] text-neutral-500">Your Price</span>
+                                    <span className="text-[24px] font-medium text-neutral-900">${quoteData.marketIntelligence.yourPrice.toLocaleString()}</span>
+                                </div>
+                                <div className="flex flex-col items-end">
+                                    <span className="text-[12px] text-neutral-500">Market Avg</span>
+                                    <span className="text-[18px] text-neutral-500 line-through">${quoteData.marketIntelligence.marketAverage.toLocaleString()}</span>
+                                </div>
+                                <div className="px-3 py-1.5 rounded-full bg-green-100">
+                                    <span className="text-[14px] font-medium text-green-700">{quoteData.marketIntelligence.savingsPercent}% below</span>
+                                </div>
+                            </div>
+
+                            {/* Price Range Bar */}
+                            <div className="relative h-2 rounded-full bg-gradient-to-r from-green-200 via-yellow-200 to-red-200 mb-2">
+                                <div
+                                    className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-brand-primary border-2 border-white shadow"
+                                    style={{
+                                        left: `${((quoteData.marketIntelligence.yourPrice - quoteData.marketIntelligence.marketLow) / (quoteData.marketIntelligence.marketHigh - quoteData.marketIntelligence.marketLow)) * 100}%`
+                                    }}
+                                />
+                            </div>
+                            <div className="flex justify-between text-[11px] text-neutral-400">
+                                <span>${quoteData.marketIntelligence.marketLow.toLocaleString()}</span>
+                                <span>${quoteData.marketIntelligence.marketHigh.toLocaleString()}</span>
+                            </div>
+                        </div>
+
+                        {/* Price Trends */}
+                        <div>
+                            <label className="text-[14px] font-medium text-neutral-600 block mb-2">Market Rate Research</label>
+                            <div className="space-y-2">
+                                {quoteData.marketIntelligence.priceTrends.map((trend, i) => (
+                                    <div key={i} className="flex items-center justify-between py-2 px-3 bg-neutral-50 rounded-lg">
+                                        <span className="text-[14px] text-neutral-700">{trend.category}</span>
+                                        <span className="text-[14px] text-neutral-500">${trend.lowRange.toLocaleString()} - ${trend.highRange.toLocaleString()}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Specialty Points - Editable */}
+                        <div>
+                            <label className="text-[14px] font-medium text-neutral-600 block mb-2">Your Edge & Specialty</label>
+                            <div className="space-y-2">
+                                {quoteData.marketIntelligence.specialtyPoints.map((point, i) => (
+                                    <div key={i} className="flex items-center gap-2">
+                                        <div className="w-2 h-2 rounded-full bg-brand-primary flex-shrink-0" />
+                                        <input
+                                            type="text"
+                                            value={point}
+                                            onChange={(e) => {
+                                                const newPoints = [...quoteData.marketIntelligence.specialtyPoints];
+                                                newPoints[i] = e.target.value;
+                                                setQuoteData(prev => ({
+                                                    ...prev,
+                                                    marketIntelligence: { ...prev.marketIntelligence, specialtyPoints: newPoints }
+                                                }));
+                                            }}
+                                            className="flex-1 text-[14px] text-neutral-700 bg-transparent border-b border-transparent focus:border-brand-primary/30 focus:outline-none py-1"
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                            <button
+                                onClick={() => {
+                                    setQuoteData(prev => ({
+                                        ...prev,
+                                        marketIntelligence: {
+                                            ...prev.marketIntelligence,
+                                            specialtyPoints: [...prev.marketIntelligence.specialtyPoints, 'New specialty point']
+                                        }
+                                    }));
+                                }}
+                                className="flex items-center gap-1.5 mt-2 text-[13px] text-brand-primary"
+                            >
+                                <Plus size={14} />
+                                Add point
+                            </button>
+                        </div>
+
+                        {/* Client Context */}
+                        <div className="bg-brand-50 rounded-xl p-4">
+                            <span className="text-[12px] font-medium text-brand-600 block mb-2">Client Context</span>
+                            <div className="grid grid-cols-2 gap-3">
+                                <div>
+                                    <span className="text-[11px] text-brand-500">Industry</span>
+                                    <input
+                                        type="text"
+                                        value={quoteData.marketIntelligence.clientContext.industry}
+                                        onChange={(e) => setQuoteData(prev => ({
+                                            ...prev,
+                                            marketIntelligence: {
+                                                ...prev.marketIntelligence,
+                                                clientContext: { ...prev.marketIntelligence.clientContext, industry: e.target.value }
+                                            }
+                                        }))}
+                                        className="w-full text-[14px] font-medium text-brand-700 bg-transparent border-b border-brand-200 focus:border-brand-primary focus:outline-none"
+                                    />
+                                </div>
+                                <div>
+                                    <span className="text-[11px] text-brand-500">Company Stage</span>
+                                    <input
+                                        type="text"
+                                        value={quoteData.marketIntelligence.clientContext.companyStage}
+                                        onChange={(e) => setQuoteData(prev => ({
+                                            ...prev,
+                                            marketIntelligence: {
+                                                ...prev.marketIntelligence,
+                                                clientContext: { ...prev.marketIntelligence.clientContext, companyStage: e.target.value }
+                                            }
+                                        }))}
+                                        className="w-full text-[14px] font-medium text-brand-700 bg-transparent border-b border-brand-200 focus:border-brand-primary focus:outline-none"
+                                    />
+                                </div>
+                            </div>
+                            <p className="text-[12px] text-brand-500 mt-2">{quoteData.marketIntelligence.clientContext.contextNote}</p>
+                        </div>
+
+                        <RegenerateButton label="Regenerate Market Intelligence" />
+                    </div>
+                </AccordionCard>
+
+                {/* Service Agreement - AI Generated */}
+                <AccordionCard
+                    title="Service Agreement"
+                    subtitle={quoteData.agreement.documentTitle}
+                    icon={<FileText size={20} weight="bold" />}
+                    isExpanded={expandedSection === 'agreement'}
+                    onToggle={() => toggleSection('agreement')}
+                >
+                    <div className="space-y-4">
+                        {/* AI Badge */}
+                        <div className="flex items-center gap-2 mb-2">
+                            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50">
+                                <Sparkle size={14} weight="fill" className="text-brand-primary" />
+                                <span className="text-[11px] font-medium text-brand-600">AI Generated Contract</span>
+                            </div>
+                        </div>
+
+                        {/* Document Preview */}
+                        <div className="flex items-center justify-between bg-neutral-100 rounded-xl p-4">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 rounded-lg bg-brand-primary/10 flex items-center justify-center">
+                                    <FileText size={20} className="text-brand-primary" />
+                                </div>
+                                <div>
+                                    <span className="text-[15px] font-medium text-neutral-900 block">{quoteData.agreement.documentTitle}</span>
+                                    <span className="text-[12px] text-neutral-500">PDF • Ready to send</span>
+                                </div>
+                            </div>
+                            <div className="flex gap-2">
+                                <button className="w-9 h-9 rounded-lg bg-white flex items-center justify-center shadow-sm">
+                                    <Download size={18} className="text-neutral-600" />
+                                </button>
+                                <button className="w-9 h-9 rounded-lg bg-white flex items-center justify-center shadow-sm">
+                                    <ShareNetwork size={18} className="text-neutral-600" />
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Key Terms */}
+                        <div>
+                            <label className="text-[14px] font-medium text-neutral-600 block mb-2">Key Terms</label>
+                            <div className="space-y-2">
+                                {quoteData.agreement.keyTerms.map((term, i) => (
+                                    <div key={i} className="flex items-start gap-2">
+                                        <Check size={16} className="text-green-500 mt-0.5 flex-shrink-0" />
+                                        <input
+                                            type="text"
+                                            value={term}
+                                            onChange={(e) => {
+                                                const newTerms = [...quoteData.agreement.keyTerms];
+                                                newTerms[i] = e.target.value;
+                                                setQuoteData(prev => ({
+                                                    ...prev,
+                                                    agreement: { ...prev.agreement, keyTerms: newTerms }
+                                                }));
+                                            }}
+                                            className="flex-1 text-[14px] text-neutral-700 bg-transparent border-b border-transparent focus:border-brand-primary/30 focus:outline-none py-0.5"
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                            <button
+                                onClick={() => {
+                                    setQuoteData(prev => ({
+                                        ...prev,
+                                        agreement: {
+                                            ...prev.agreement,
+                                            keyTerms: [...prev.agreement.keyTerms, 'New term']
+                                        }
+                                    }));
+                                }}
+                                className="flex items-center gap-1.5 mt-2 text-[13px] text-brand-primary"
+                            >
+                                <Plus size={14} />
+                                Add term
+                            </button>
+                        </div>
+
+                        {/* Payment Schedule */}
+                        <div>
+                            <label className="text-[14px] font-medium text-neutral-600 block mb-2">Payment Schedule</label>
+                            <div className="space-y-2">
+                                {quoteData.agreement.paymentSchedule.map((schedule, i) => (
+                                    <div key={i} className="flex items-center justify-between py-2 px-3 bg-neutral-50 rounded-lg">
+                                        <div className="flex items-center gap-3">
+                                            <div className="w-8 h-8 rounded-full bg-brand-primary/10 flex items-center justify-center">
+                                                <span className="text-[12px] font-medium text-brand-primary">{schedule.percentage}%</span>
+                                            </div>
+                                            <div>
+                                                <span className="text-[14px] text-neutral-800 block">{schedule.milestone}</span>
+                                                <span className="text-[12px] text-neutral-500">{schedule.dueCondition}</span>
+                                            </div>
+                                        </div>
+                                        <span className="text-[16px] font-medium text-neutral-900">${schedule.amount.toLocaleString()}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Policies */}
+                        <div className="space-y-3">
+                            <div>
+                                <label className="text-[13px] font-medium text-neutral-600 block mb-1">Revision Policy</label>
+                                <textarea
+                                    value={quoteData.agreement.revisionPolicy}
+                                    onChange={(e) => setQuoteData(prev => ({
+                                        ...prev,
+                                        agreement: { ...prev.agreement, revisionPolicy: e.target.value }
+                                    }))}
+                                    rows={2}
+                                    className="w-full rounded-xl bg-neutral-100 px-4 py-3 text-[14px] text-neutral-900 resize-none focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
+                                />
+                            </div>
+                            <div>
+                                <label className="text-[13px] font-medium text-neutral-600 block mb-1">Cancellation Policy</label>
+                                <textarea
+                                    value={quoteData.agreement.cancellationPolicy}
+                                    onChange={(e) => setQuoteData(prev => ({
+                                        ...prev,
+                                        agreement: { ...prev.agreement, cancellationPolicy: e.target.value }
+                                    }))}
+                                    rows={2}
+                                    className="w-full rounded-xl bg-neutral-100 px-4 py-3 text-[14px] text-neutral-900 resize-none focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
+                                />
+                            </div>
+                            <div>
+                                <label className="text-[13px] font-medium text-neutral-600 block mb-1">Late Payment Policy</label>
+                                <textarea
+                                    value={quoteData.agreement.latePaymentPolicy}
+                                    onChange={(e) => setQuoteData(prev => ({
+                                        ...prev,
+                                        agreement: { ...prev.agreement, latePaymentPolicy: e.target.value }
+                                    }))}
+                                    rows={2}
+                                    className="w-full rounded-xl bg-neutral-100 px-4 py-3 text-[14px] text-neutral-900 resize-none focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
+                                />
+                            </div>
+                        </div>
+
+                        <RegenerateButton label="Regenerate Agreement" />
+                    </div>
+                </AccordionCard>
+
                 {/* Spacer */}
                 <div className="h-24" />
             </div>
 
-            {/* Fixed Bottom Buttons */}
+            {/* Fixed Bottom Button */}
             <div
-                className="flex-none bg-white border-t border-neutral-100 px-5 pt-4"
-                style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 16px)' }}
+                className="flex-none bg-white border-t border-neutral-100 px-5 pt-4 relative z-50"
+                style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 80px)' }}
             >
-                <div className="flex gap-3">
-                    <button
-                        onClick={() => navigate(-1)}
-                        className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl bg-neutral-100 text-neutral-700"
-                    >
-                        <span className="text-[17px] font-medium">Cancel</span>
-                    </button>
-                    <button
-                        onClick={handleSaveChanges}
-                        className="flex-[2] flex items-center justify-center gap-2 py-4 rounded-2xl bg-brand-primary text-white"
-                    >
-                        <Check size={20} weight="bold" />
-                        <span className="text-[17px] font-medium">Save Changes</span>
-                    </button>
-                </div>
+                <button
+                    onClick={handleSaveRequest}
+                    className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-brand-primary text-white"
+                >
+                    <Check size={20} weight="bold" />
+                    <span className="text-[17px] font-medium">Save Request</span>
+                </button>
             </div>
         </div>
     );

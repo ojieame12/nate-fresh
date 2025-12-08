@@ -228,7 +228,6 @@ function ViewRequests() {
     const handleQuickAction = (action: string, request: Request, e: React.MouseEvent) => {
         e.stopPropagation();
         haptic.medium();
-        console.log(action, request.id);
         // Handle quick actions
     };
 
@@ -270,7 +269,7 @@ function ViewRequests() {
             </div>
 
             {/* Scrollable Content */}
-            <div className="flex-1 overflow-y-auto px-5 py-4">
+            <div className="flex-1 overflow-y-auto px-5 py-4 pb-24">
                 {/* Needs Attention Section */}
                 {filtered.needsAttention.length > 0 && (
                     <div className="mb-6">

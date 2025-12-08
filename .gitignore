@@ -30,3 +30,12 @@ ios/App/build/
 ios/DerivedData/
 *.xcworkspace
 !ios/App/App.xcworkspace
+.vercel
+.env*.local
+
+# Archive/Bloat
+_archive/
+*/_archive/
+**/_archive/
+*.bak
+*.backup

@@ -7,7 +7,7 @@ function NewRequest() {
     const navigate = useNavigate();
 
     return (
-        <div className="absolute inset-0 flex flex-col bg-white overflow-y-auto px-5 py-6" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+        <div className="absolute inset-0 flex flex-col bg-white overflow-y-auto px-5 py-6 pb-24" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
                 {/* Back Button */}
                 <button
                     onClick={() => navigate(-1)}
@@ -37,31 +37,13 @@ function NewRequest() {
                     What type of bill would you like to create and send
                 </p>
 
-                {/* Request Type Options */}
+                {/* Request Type Options - Focused on Freelancer */}
                 <div className="flex flex-col gap-4">
-                    <RequestOption
-                        icon="https://res.cloudinary.com/subframe/image/upload/v1764778924/uploads/13740/myd8qavoy8ijjnszdalp.svg"
-                        title="Casual Request"
-                        subtitle="For Family and Friends"
-                        onClick={() => navigate('/setup-casual')}
-                    />
                     <RequestOption
                         icon="https://res.cloudinary.com/subframe/image/upload/v1764779099/uploads/13740/hfazbdvl4dbk98fmerew.svg"
                         title="New Quote"
-                        subtitle="For Freelancers and Service Providers"
+                        subtitle="One-time projects & fixed deliverables"
                         onClick={() => navigate('/setup-freelancer')}
-                    />
-                    <RequestOption
-                        icon="https://res.cloudinary.com/subframe/image/upload/v1764779128/uploads/13740/dopi60hn47l5f4zrciow.svg"
-                        title="Service Invoice"
-                        subtitle="For Informal Workers"
-                        onClick={() => navigate('/setup-informal')}
-                    />
-                    <RequestOption
-                        icon="https://res.cloudinary.com/subframe/image/upload/v1764779128/uploads/13740/dopi60hn47l5f4zrciow.svg"
-                        title="Subscription"
-                        subtitle="Recurring Payments"
-                        onClick={() => navigate('/setup-subscription')}
                     />
                 </div>
         </div>

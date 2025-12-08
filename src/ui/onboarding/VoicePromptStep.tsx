@@ -609,7 +609,6 @@ export default function VoicePromptStep() {
             });
 
             const data = await response.json();
-            console.log('Transcription API response:', JSON.stringify(data, null, 2));
 
             if (!response.ok) {
                 console.error('API Error:', data.error);
@@ -622,18 +621,10 @@ export default function VoicePromptStep() {
             const explicitFields = Object.entries(requiredFields).filter(([_, promptText]) => promptText !== null);
             const fieldsTotal = explicitFields.length > 0 ? explicitFields.length : 1;
 
-            console.log('Field matching debug:', {
-                promptId: prompt.id,
-                extractedKeys: Object.keys(extracted),
-                requiredFieldKeys: explicitFields.map(([k]) => k),
-            });
-
             // Count how many of the explicit fields were actually found
             const fieldsFound = explicitFields.filter(([key]) => {
                 const value = extracted[key];
-                const found = value !== null && value !== undefined && value !== '';
-                console.log(`Field "${key}": value=${JSON.stringify(value)}, found=${found}`);
-                return found;
+                return value !== null && value !== undefined && value !== '';
             }).length;
 
             setRecordings(prev => prev.map((rec, i) =>
@@ -868,7 +859,6 @@ export default function VoicePromptStep() {
             .then(res => res.json())
             .then(data => {
                 if (data.success && data.logoUrl) {
-                    console.log('Wordmark logos generated:', data.logoType, data.dimensions);
                     updateProfile({
                         visualIdentity: {
                             ...currentProfile.visualIdentity,
@@ -895,7 +885,6 @@ export default function VoicePromptStep() {
             .then(res => res.json())
             .then(data => {
                 if (data.success && data.expandedProfile) {
-                    console.log('Profile expanded successfully:', data.expandedProfile);
                     const expanded = data.expandedProfile;
 
                     // Merge expanded data into profile (only fill in missing fields)

@@ -2,16 +2,21 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useOnboardingStore } from "./store";
 import { staggerContainer, fadeUpItem, scaleIn } from "./OnboardingLayout";
+import { useAssetPreloader } from "../../hooks/useAssetPreloader";
 
 function StartStep() {
     const { nextStep } = useOnboardingStore();
+
+    // Start preloading all app assets in the background
+    // This runs while user is on the start screen
+    useAssetPreloader();
 
     const handleContinueWithEmail = () => {
         nextStep();
     };
 
     const handleContinueWithApple = () => {
-        console.log("Apple Sign In - Coming Soon");
+        // Apple Sign In - Coming Soon
     };
 
     return (

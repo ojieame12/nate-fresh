@@ -69,7 +69,6 @@ function CasualSetup() {
         if (step < TOTAL_STEPS - 1) {
             setStep(s => s + 1);
         } else {
-            console.log('Form data:', formData);
             navigate('/casual-preview', { state: { formData } });
         }
     };
@@ -77,7 +76,7 @@ function CasualSetup() {
     const canProceed = () => {
         switch (step) {
             case 0: return formData.relationship !== '';
-            case 1: return formData.recipientName !== '';
+            case 1: return true; // Recipient is optional
             case 2: return formData.itemName !== '';
             case 3: return formData.amount !== '';
             case 4: return true;

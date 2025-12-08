@@ -90,7 +90,7 @@ function PaymentMethods() {
             </div>
 
             {/* Content */}
-            <div className="flex-1 overflow-y-auto px-5 py-5" style={{ paddingBottom: 'env(safe-area-inset-bottom, 20px)' }}>
+            <div className="flex-1 overflow-y-auto px-5 py-5 pb-24">
                 {/* Connected Accounts */}
                 <div className="mb-6">
                     <div className="flex items-center justify-between mb-3">

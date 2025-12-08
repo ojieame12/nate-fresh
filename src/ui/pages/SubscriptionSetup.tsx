@@ -61,7 +61,6 @@ function SubscriptionSetup() {
         if (step < TOTAL_STEPS - 1) {
             setStep(s => s + 1);
         } else {
-            console.log('Form data:', formData);
             // TODO: Send to AI for generation
             navigate('/request-subscription');
         }

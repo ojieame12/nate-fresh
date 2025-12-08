@@ -73,7 +73,6 @@ function InformalSetup() {
         if (step < TOTAL_STEPS - 1) {
             setStep(s => s + 1);
         } else {
-            console.log('Form data:', formData);
             // Navigate to preview page
             navigate('/informal-preview', { state: { formData } });
         }
@@ -82,7 +81,7 @@ function InformalSetup() {
     const canProceed = () => {
         switch (step) {
             case 0: return formData.serviceType !== '';
-            case 1: return formData.clientName !== '';
+            case 1: return true; // Client is optional
             case 2: return formData.jobDescription !== '' || formData.jobVoiceNote !== null;
             case 3: return formData.rateType === 'flat' || formData.hoursWorked !== '';
             case 4: return formData.frequency !== '';

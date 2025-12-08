@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'NatePay Fresh',
   webDir: 'dist',
   ios: {
-    contentInset: 'automatic'
+    contentInset: 'never'
   }
 };
 

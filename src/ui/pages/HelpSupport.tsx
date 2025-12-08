@@ -113,7 +113,7 @@ function HelpSupport() {
             </div>
 
             {/* Content */}
-            <div className="flex-1 overflow-y-auto px-5 py-5" style={{ paddingBottom: 'env(safe-area-inset-bottom, 20px)' }}>
+            <div className="flex-1 overflow-y-auto px-5 py-5 pb-24">
                 {/* Quick Contact */}
                 <div className="flex gap-3 mb-6">
                     <motion.button
